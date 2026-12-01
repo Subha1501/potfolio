@@ -1,0 +1,664 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Subha Harini Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: one calm column. Name and tailored band first, then a live 3D bench, then project rows. */
+:root {
+  --bg: #F2F4F6;
+  --surface: #FFFFFF;
+  --ink: #13202B;
+  --muted: #53606C;
+  --line: #D6DDE4;
+  --accent: #0B7A85;
+  --accent-ink: #FFFFFF;
+  --mark: #A84F08;
+  --mark-bg: #FBEBDD;
+  --scene-bg: #E3E8EC;
+  --scene-floor: #CDD5DB;
+  --scene-arm: #0B7A85;
+  --scene-joint: #13202B;
+  --scene-tip: #D9681C;
+  --font-display: "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  --font-body: "Inter", "Segoe UI", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D141A; --surface: #151F28; --ink: #E6ECF1; --muted: #9AA8B5; --line: #2A3743;
+    --accent: #3FC4D0; --accent-ink: #062428; --mark: #F2A867; --mark-bg: #33261A;
+    --scene-bg: #101A22; --scene-floor: #1B2833; --scene-arm: #3FC4D0; --scene-joint: #DCE5EC; --scene-tip: #F2A867;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D141A; --surface: #151F28; --ink: #E6ECF1; --muted: #9AA8B5; --line: #2A3743;
+  --accent: #3FC4D0; --accent-ink: #062428; --mark: #F2A867; --mark-bg: #33261A;
+  --scene-bg: #101A22; --scene-floor: #1B2833; --scene-arm: #3FC4D0; --scene-joint: #DCE5EC; --scene-tip: #F2A867;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-block: 0;
+}
+.wrap {
+  max-width: 1040px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+/* Header */
+header.top { padding-block: 40px 28px; }
+header.top h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); letter-spacing: -.02em; }
+header.top .tagline { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.25rem, 3vw, 1.75rem); line-height: 1.25; margin-top: 14px; max-width: 30ch; text-wrap: balance; }
+header.top .role { font-size: clamp(1rem, 2vw, 1.1rem); color: var(--muted); margin-top: 14px; max-width: 64ch; }
+.interests { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.interests li { border: 1px solid var(--accent); color: var(--accent); border-radius: 999px; padding: 3px 14px; font-size: 14px; font-weight: 500; }
+.pulse { display: block; width: 100%; height: 48px; margin-top: 26px; overflow: visible; }
+.pulse path { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1000; stroke-dashoffset: 0; animation: beat 7s linear infinite; }
+@keyframes beat { 0% { stroke-dashoffset: 1000; } 70%, 100% { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .pulse path { animation: none; } }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 20px; font-size: 14px; color: var(--muted); }
+.facts b { color: var(--ink); font-weight: 600; }
+.contact { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; align-items: center; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink);
+  font: 500 14px var(--font-body); text-decoration: none; cursor: pointer; max-width: 100%;
+}
+.chip .val { overflow-wrap: anywhere; }
+.chip.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+button.chip:hover, a.chip:hover { border-color: var(--accent); }
+.copied { font-size: 13px; color: var(--accent); min-height: 1em; }
+
+/* Tailored band */
+#for { background: var(--surface); border-block: 1px solid var(--line); }
+#for .wrap { padding-block: 30px; display: grid; gap: 14px; }
+#for h2 { font-size: clamp(1.5rem, 3.4vw, 2.1rem); }
+#for .para { max-width: 68ch; }
+#for .meta { display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 14px; color: var(--muted); }
+#for .meta b { color: var(--ink); font-weight: 600; }
+#for .picked { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; }
+#for .picked a { text-decoration: none; border: 1px solid var(--mark); color: var(--mark); background: var(--mark-bg); padding: 3px 10px; border-radius: 4px; font-weight: 500; }
+#for[hidden] { display: none; }
+
+section.block { padding-block: 44px 8px; }
+section.block > .wrap > h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 6px; }
+.lede { color: var(--muted); max-width: 62ch; margin-bottom: 22px; }
+
+/* 3D bench */
+.bench { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.stage { position: relative; background: var(--scene-bg); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+#lab-canvas { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 3; min-height: 300px; touch-action: pan-y; cursor: grab; }
+#lab-canvas:active { cursor: grabbing; }
+.stage .hint { position: absolute; left: 12px; bottom: 10px; font-size: 12px; color: var(--muted); pointer-events: none; }
+.fallback { padding: 40px 20px; color: var(--muted); text-align: center; }
+.panel { display: grid; gap: 16px; min-width: 0; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.tab { background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; font: 600 14px var(--font-body); color: var(--muted); cursor: pointer; margin-bottom: -1px; white-space: nowrap; }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.ctrl { display: grid; gap: 4px; }
+.ctrl label { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 500; }
+.ctrl output { font-family: var(--font-mono); color: var(--muted); font-size: 13px; }
+input[type=range] { width: 100%; accent-color: var(--accent); min-height: 28px; }
+.readout { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 12px 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; font-size: 14px; }
+.readout div { display: flex; justify-content: space-between; gap: 8px; }
+.readout .k { color: var(--muted); }
+.readout .full { grid-column: 1 / -1; font-size: 12px; color: var(--muted); }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.presets button { min-height: 36px; padding: 4px 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 6px; font: 500 13px var(--font-body); cursor: pointer; }
+.presets button:hover { border-color: var(--accent); }
+#emg-trace { width: 100%; height: 72px; display: block; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.note { font-size: 13px; color: var(--muted); }
+[hidden] { display: none !important; }
+
+/* Project rows */
+.rows { border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 8px 32px; padding-block: 26px; border-bottom: 1px solid var(--line); }
+.row .side { display: grid; gap: 6px; align-content: start; font-size: 13px; color: var(--muted); }
+.row .kind { font-weight: 600; color: var(--ink); text-transform: uppercase; letter-spacing: .08em; font-size: 12px; }
+.badge { display: inline-block; width: fit-content; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+.badge.pick { background: var(--mark-bg); color: var(--mark); border: 1px solid var(--mark); }
+.badge.status { border: 1px solid var(--line); color: var(--muted); }
+.row h3 { font-size: 1.25rem; margin-bottom: 8px; }
+.row .body { display: grid; gap: 10px; max-width: 70ch; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { font: 500 12px var(--font-mono); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 1px 8px; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
+.row.is-picked { background: linear-gradient(0deg, transparent, transparent); }
+
+/* Workflow */
+.flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 24px; counter-reset: step; }
+.flow li { counter-increment: step; border-top: 2px solid var(--accent); padding-top: 14px; display: grid; gap: 8px; align-content: start; font-size: 14px; color: var(--muted); }
+.flow li::before { content: counter(step); font: 500 12px var(--font-mono); color: var(--accent); }
+.flow h3 { font-size: 1.1rem; color: var(--ink); }
+.flow .tools { font: 500 12px var(--font-mono); color: var(--ink); }
+@media (max-width: 960px) { .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 24px; } }
+@media (max-width: 560px) { .flow { grid-template-columns: minmax(0, 1fr); } }
+
+/* Lists */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.list li { display: grid; gap: 2px; }
+.certs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 32px; }
+@media (max-width: 820px) { .certs { grid-template-columns: minmax(0, 1fr); } }
+.list .t { font-weight: 600; }
+.list .s { font-size: 14px; color: var(--muted); }
+footer { padding-block: 56px 48px; color: var(--muted); font-size: 14px; }
+footer .wrap { display: grid; gap: 6px; }
+
+@media (max-width: 820px) {
+  .bench { grid-template-columns: minmax(0, 1fr); }
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .row .side { grid-auto-flow: column; justify-content: start; align-items: center; gap: 10px; }
+  .two { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<header class="top"><div class="wrap">
+  <p class="eyebrow">Biomedical Engineering · Coimbatore · Batch of 2027</p>
+  <h1>Subha Harini S</h1>
+  <p class="tagline">Using sensors, AI and simulation to make healthcare more accessible and more precise.</p>
+  <p class="role">Biomedical engineering student interested in AI and ML in healthcare and in medical robotics. I build sensor-based diagnostics and rehabilitation devices, and I enjoy working with MATLAB, simulation software, CAD and any tool that turns a healthcare idea into a working device.</p>
+  <ul class="interests" aria-label="Areas of interest"><li>AI and ML in healthcare</li><li>Medical robotics</li><li>Rehabilitation devices</li><li>Simulation and CAD-led design</li></ul>
+  <p class="facts">
+    <span><b>3</b> patent applications published</span>
+    <span><b>2</b> journal papers</span>
+    <span><b>5</b> industry internships</span>
+    <span>CGPA <b>7.85</b> through Semester VI</span>
+  </p>
+  <svg class="pulse" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1000" d="M0 32 H150 l14 -6 l16 6 H290 l10 8 l12 -40 l14 56 l12 -24 H470 l16 -9 l22 9 H640 l10 8 l12 -40 l14 56 l12 -24 H820 l16 -9 l22 9 H1000"/></svg>
+  <div class="contact">
+    <a class="chip primary" href="https://github.com/Subha1501" target="_blank" rel="noopener">GitHub: Subha1501</a>
+    <button class="chip" type="button" data-copy="subhaharinis23bme@srishakthi.ac.in" id="copy-mail"><span class="val">subhaharinis23bme@srishakthi.ac.in</span></button>
+    <button class="chip" type="button" data-copy="8072554827" id="copy-phone"><span class="val">8072554827</span></button>
+    <span class="copied" id="copied" role="status" aria-live="polite"></span>
+  </div>
+</div></header>
+
+<section id="for" hidden aria-labelledby="for-h"><div class="wrap">
+  <p class="eyebrow" id="for-eyebrow"></p>
+  <h2 id="for-h"></h2>
+  <p class="para" id="for-para"></p>
+  <div class="meta" id="for-meta"></div>
+  <div class="picked" id="for-picked"></div>
+</div></section>
+
+<section class="block" id="flow"><div class="wrap">
+  <h2>From idea to working device</h2>
+  <p class="lede">The tools change with the problem. This is the path most of my projects follow, from the first sensor reading to a published patent application.</p>
+  <ol class="flow">
+    <li><h3>Sense</h3><p class="tools">ESP32, Arduino, EMG and optical sensors</p><p>Capturing pulse, muscle and optical signals without invasive steps. Used in the Naadi device, the prosthetic hand and anemia detection.</p></li>
+    <li><h3>Process</h3><p class="tools">Python, MATLAB, DWT, FFT</p><p>Cleaning the signal and pulling out features a model can learn from.</p></li>
+    <li><h3>Learn</h3><p class="tools">Machine learning in Python</p><p>Classifying pulse patterns, anemia and hormonal imbalance from those features.</p></li>
+    <li><h3>Model and build</h3><p class="tools">Fusion 360, RoboDK, ROS 2, Gazebo, 3D printing</p><p>Designing mechanisms and simulating arms before building. ROS 2 and Gazebo are my current learning focus.</p></li>
+    <li><h3>Protect and share</h3><p class="tools">Patents, papers, ISO standards</p><p>Three published patent applications and two journal papers. I am studying medical device regulations.</p></li>
+  </ol>
+</div></section>
+
+<section class="block" id="lab"><div class="wrap">
+  <h2>3D bench</h2>
+  <p class="lede">Three small simulations I wrote for this page. Drag sideways to turn the view. They are demonstrations of the ideas behind my projects, not models of the real devices.</p>
+  <div class="bench">
+    <div class="stage">
+      <canvas id="lab-canvas" tabindex="0" aria-label="Interactive 3D model. Drag sideways to rotate."></canvas>
+      <span class="hint">Drag to rotate</span>
+    </div>
+    <div class="panel">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" id="tab-arm" aria-selected="true" aria-controls="pane-arm" type="button">Robotic arm</button>
+        <button class="tab" role="tab" id="tab-hand" aria-selected="false" aria-controls="pane-hand" type="button">EMG hand</button>
+        <button class="tab" role="tab" id="tab-log" aria-selected="false" aria-controls="pane-log" type="button">Data logger</button>
+      </div>
+      <div id="pane-arm" role="tabpanel" aria-labelledby="tab-arm" class="panel">
+        <p class="note">Forward kinematics for a 3-joint arm, the same idea as my arm-simulator repo (which is planar). Move the joints and read the tip position.</p>
+        <div class="ctrl"><label for="s-yaw">Base rotation <output id="o-yaw"></output></label><input id="s-yaw" type="range" min="-90" max="90" value="30"></div>
+        <div class="ctrl"><label for="s-sh">Shoulder <output id="o-sh"></output></label><input id="s-sh" type="range" min="0" max="90" value="40"></div>
+        <div class="ctrl"><label for="s-el">Elbow <output id="o-el"></output></label><input id="s-el" type="range" min="0" max="120" value="60"></div>
+        <div class="presets"><button type="button" data-pose="0,0,0">Upright</button><button type="button" data-pose="30,40,60">Reach</button><button type="button" data-pose="-40,70,100">Probe pose</button></div>
+        <div class="readout mono" aria-live="polite">
+          <div><span class="k">x</span><span id="r-x"></span></div><div><span class="k">y (height)</span><span id="r-y"></span></div>
+          <div><span class="k">z</span><span id="r-z"></span></div><div><span class="k">reach</span><span id="r-r"></span></div>
+          <div class="full" id="r-note">Link lengths 16 cm and 13 cm, base height 6 cm. Values in cm.</div>
+        </div>
+      </div>
+      <div id="pane-hand" role="tabpanel" aria-labelledby="tab-hand" class="panel" hidden>
+        <p class="note">A simulated muscle signal drives the grip, the way my prosthetic hand turns EMG into servo movement. The signal here is generated for illustration.</p>
+        <div class="ctrl"><label for="s-emg">Muscle activation <output id="o-emg"></output></label><input id="s-emg" type="range" min="0" max="100" value="20"></div>
+        <canvas id="emg-trace" width="600" height="144" aria-label="Simulated EMG signal"></canvas>
+        <div class="readout mono" aria-live="polite">
+          <div><span class="k">RMS (a.u.)</span><span id="r-rms"></span></div><div><span class="k">grip closed</span><span id="r-grip"></span></div>
+          <div class="full">The grip follows a smoothed version of the signal, so it does not twitch with every spike.</div>
+        </div>
+      </div>
+      <div id="pane-log" role="tabpanel" aria-labelledby="tab-log" class="panel" hidden>
+        <p class="note">An illustration of what my patient data logger does: patient records are stored in a file. Add a record and watch the stack grow. The readings are random numbers made for this demo, not real patient data.</p>
+        <div class="presets"><button type="button" id="b-add">Add a record</button><button type="button" id="b-clear">Clear</button></div>
+        <div class="readout mono" aria-live="polite">
+          <div><span class="k">records</span><span id="r-n"></span></div><div><span class="k">last reading</span><span id="r-last"></span></div>
+          <div><span class="k">average</span><span id="r-avg"></span></div><div><span class="k">unit</span><span>degrees</span></div>
+          <div class="full">Each slab is one record and a wider slab is a larger reading. The stack shows the latest 14.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="lede" id="projects-lede">My final-year project comes first. Learning projects are labelled as such.</p>
+  <div class="rows" id="rows"></div>
+</div></section>
+
+<section class="block"><div class="wrap two">
+  <div>
+    <h2 style="font-size:1.5rem;margin-bottom:16px">Patents and papers</h2>
+    <ul class="list">
+      <li><span class="t">Crafting a Cutting-Edge Prosthetic Hand with Integrated Circuitry</span><span class="s">Patent application 202441087532, filed 13 Nov 2024, published 22 Nov 2024</span></li>
+      <li><span class="t">Mobile Health Solution for Anemia Detection: A Non-Invasive Technique</span><span class="s">Patent application 202541024373, filed 19 Mar 2025, published 28 Mar 2025, awaiting examination. Journal paper in IJCRT, 2025.</span></li>
+      <li><span class="t">AI-Enabled Embedded System for Predictive Analysis of Hormonal Imbalance</span><span class="s">Patent application 202541070435, filed 24 Jul 2025, published 15 Aug 2025, awaiting examination. Journal paper in IJRAR, Vol 12, No 4, Oct 2025.</span></li>
+    </ul>
+  </div>
+  <div>
+    <h2 style="font-size:1.5rem;margin-bottom:16px">Industry experience</h2>
+    <ul class="list">
+      <li><span class="t">Hindusthan Hospital, Coimbatore</span><span class="s">Clinical exposure, Dec 2025. Hospital biomedical operations and patient-care workflows.</span></li>
+      <li><span class="t">Manfree Technologies, Coimbatore</span><span class="s">Internship, Oct 2025. Operational procedures and documentation.</span></li>
+      <li><span class="t">Aspin Technologies, Coimbatore</span><span class="s">Training, Aug 2025. Calibration of equipment.</span></li>
+      <li><span class="t">Prashan Technologies, Coimbatore</span><span class="s">Internship, Nov 2024. Equipment handling and data processes.</span></li>
+      <li><span class="t">Atheenapandiyan Pvt Ltd, Coimbatore</span><span class="s">Internship, Sept 2024. Biomedical workflows.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap two">
+  <div>
+    <h2 style="font-size:1.5rem;margin-bottom:16px">Skills</h2>
+    <ul class="list">
+      <li><span class="t">Programming</span><span class="s">Python, C. Learning ROS 2, Gazebo and Linux for medical robotics.</span></li>
+      <li><span class="t">Embedded and sensing</span><span class="s">ESP32, Arduino, EMG and optical sensors, signal processing (DWT, FFT) with Python and MATLAB.</span></li>
+      <li><span class="t">Data, ML and imaging</span><span class="s">Machine learning on sensor data in Python. Courses in digital image processing, medical image analysis and bioinformatics.</span></li>
+      <li><span class="t">Design</span><span class="s">3D CAD and mechanism modelling in Fusion 360.</span></li>
+      <li><span class="t">Biomedical</span><span class="s">Instrumentation, calibration of medical equipment, medical equipment management. Studying medical device regulations and ISO standards.</span></li>
+    </ul>
+  </div>
+  <div>
+    <h2 style="font-size:1.5rem;margin-bottom:16px">Education and courses</h2>
+    <ul class="list">
+      <li><span class="t">B.E. Biomedical Engineering, 2023 to 2027</span><span class="s">Sri Shakthi Institute of Engineering and Technology, Coimbatore (Anna University). CGPA 7.85 through Semester VI.</span></li>
+      <li><span class="t">Higher Secondary, 2023: 78%</span><span class="s">Presentation Convent Girls Hr. Sec. School, Coimbatore.</span></li>
+      <li><span class="t">Languages</span><span class="s">Tamil, English. Willing to relocate anywhere in India.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <h2 style="font-size:1.5rem;margin-bottom:16px">Courses and certificates</h2>
+  <ul class="list certs">
+    <li><span class="t">NPTEL Bioinformatics</span><span class="s">75%, Elite and Silver</span></li>
+    <li><span class="t">NPTEL Robotics</span><span class="s">70%, Elite</span></li>
+    <li><span class="t">NPTEL Medical Image Analysis</span><span class="s">61%, Elite</span></li>
+    <li><span class="t">Digital Image Processing</span><span class="s">Europe Academy</span></li>
+    <li><span class="t">Introduction to Embedded Systems</span><span class="s">Simplilearn</span></li>
+    <li><span class="t">RoboDK Simulation Environment</span><span class="s">RoboDK Academy</span></li>
+    <li><span class="t">3D Printing</span><span class="s">HP LIFE</span></li>
+    <li><span class="t">Introduction to Python</span><span class="s">SoloLearn</span></li>
+    <li><span class="t">Python Intermediate</span><span class="s">SoloLearn</span></li>
+    <li><span class="t">Machine Learning for Beginners</span><span class="s">SoloLearn</span></li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Subha Harini S · Biomedical Engineering · Coimbatore</p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  var COMPANIES = [{"slug":"sigtuple","name":"SigTuple","city":"Bengaluru","catlabel":"Pathology, microscopy and point-of-care","role":"applications or R&D trainee","picks":[4,5,1],"para":"I am applying to SigTuple because of your work on automated microscopy and pathology AI. I understand optical sensing, ML on sensor data and equipment calibration. I have not built a microscopy or imaging model yet, though I have completed NPTEL Medical Image Analysis and a digital image processing course."},{"slug":"niramai-health-analytix","name":"Niramai Health Analytix","city":"Bengaluru","catlabel":"Non-invasive and optical diagnostics","role":"Biomedical Engineer or R&D trainee","picks":[4,5,2],"para":"Niramai Health Analytix works on thermal imaging and AI for breast cancer screening. Non-invasive diagnosis is what most of my own project work is about. I built an anemia detection system with an optical sensor and machine learning (patent application published, paper in IJCRT), an embedded system for hormonal imbalance detection, and a pulse diagnostic device based on Siddha naadi."},{"slug":"tricog-health","name":"Tricog Health","city":"Bengaluru","catlabel":"Cardiac and vital-sign monitoring","role":"Biomedical Engineer or R&D trainee","picks":[2,5,6],"para":"I am applying to Tricog Health because of your work on cloud AI ECG and cardiac diagnostics. My hands-on experience is capturing biosignals on ESP32 and Arduino boards, cleaning them in Python and pulling out features for ML. These three projects show that best."},{"slug":"dozee","name":"Dozee","city":"Bengaluru","catlabel":"Cardiac and vital-sign monitoring","role":"Biomedical Engineer or R&D trainee","picks":[2,5,6],"para":"Dozee works on contactless sensing and early-warning alerts for patient deterioration. Products like this depend on clean signals and alerts people can trust, and that is the part of biomedical engineering I enjoy most. The projects I picked for you: a pulse-signal device on an ESP32 with DWT and FFT features, an embedded sensor system paired with an ML model, and a Python dashboard where I practised threshold alerts on simulated vitals."},{"slug":"synapsica","name":"Synapsica","city":"Bengaluru","catlabel":"Medical imaging AI","role":"applications, R&D or clinical support trainee","picks":[4,2,6],"para":"I am applying to Synapsica because of your work on deep learning for automated radiology reporting. I have not built an imaging model on my own yet, though I have completed NPTEL Medical Image Analysis and a digital image processing course. I have built ML pipelines from optical-sensor data, and I understand how clinical teams use equipment. I would like to learn the imaging side on the job."},{"slug":"5c-network","name":"5C Network","city":"Bengaluru","catlabel":"Medical imaging AI","role":"applications, R&D or clinical support trainee","picks":[4,2,6],"para":"5C Network works on AI-assisted teleradiology and scan analysis. My own project work is on sensor signals and machine learning rather than image models, so I will say that plainly. What I bring is a biomedical engineering base, Python, ML on real sensor data and hospital exposure from my internship at Hindusthan Hospital. I have completed NPTEL Medical Image Analysis and a digital image processing course, and I want to apply them in real projects."},{"slug":"cloudphysician","name":"Cloudphysician","city":"Bengaluru","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"I am applying to Cloudphysician because of your work on tele-ICU with predictive AI. I write Python and I have built small tools for patient data logging and simulated vitals. I would suit clinical applications, product support or data roles where domain knowledge matters."},{"slug":"remidio","name":"Remidio","city":"Bengaluru","catlabel":"Ophthalmic and retinal screening","role":"applications, R&D or clinical support trainee","picks":[4,5,6],"para":"Remidio works on smartphone retinal imaging with on-device AI. My closest experience is optical sensing with machine learning: an anemia detection system built around an optical sensor, with a patent application and a journal paper behind it. I have not worked on retinal images yet, though I have completed NPTEL Medical Image Analysis and a digital image processing course."},{"slug":"forus-health","name":"Forus Health","city":"Bengaluru","catlabel":"Ophthalmic and retinal screening","role":"applications, R&D or clinical support trainee","picks":[4,5,6],"para":"I am applying to Forus Health because of your work on AI-enabled ophthalmic screening devices. I know optical sensing, signal processing and ML from my own projects, and I understand the screening-device context from my hospital and industry internships."},{"slug":"cardiotrack","name":"Cardiotrack","city":"Bengaluru","catlabel":"Cardiac and vital-sign monitoring","role":"Biomedical Engineer or R&D trainee","picks":[2,5,6],"para":"Cardiotrack works on IoT cardiac sensors paired with AI models. Products like this depend on clean signals and alerts people can trust, and that is the part of biomedical engineering I enjoy most. The projects I picked for you: a pulse-signal device on an ESP32 with DWT and FFT features, an embedded sensor system paired with an ML model, and a Python dashboard where I practised threshold alerts on simulated vitals."},{"slug":"morphle-labs","name":"Morphle Labs","city":"Bengaluru","catlabel":"Pathology, microscopy and point-of-care","role":"applications or R&D trainee","picks":[4,5,1],"para":"I am applying to Morphle Labs because of your work on robotic digital pathology and AI microscopy. I understand optical sensing, ML on sensor data and equipment calibration. I have not built a microscopy or imaging model yet, though I have completed NPTEL Medical Image Analysis and a digital image processing course."},{"slug":"brainsightai","name":"BrainSightAI","city":"Bengaluru","catlabel":"Medical imaging AI","role":"applications, R&D or clinical support trainee","picks":[4,2,6],"para":"BrainSightAI works on AI for neurosurgery and psychiatry using fMRI connectomics. My own project work is on sensor signals and machine learning rather than image models, so I will say that plainly. What I bring is a biomedical engineering base, Python, ML on real sensor data and hospital exposure from my internship at Hindusthan Hospital. I have completed NPTEL Medical Image Analysis and a digital image processing course, and I want to apply them in real projects."},{"slug":"aikenist","name":"Aikenist","city":"Bengaluru","catlabel":"Medical imaging AI","role":"applications, R&D or clinical support trainee","picks":[4,2,6],"para":"I am applying to Aikenist because of your work on AI that speeds up MRI and CT scans and reduces dose. I have not built an imaging model on my own yet, though I have completed NPTEL Medical Image Analysis and a digital image processing course. I have built ML pipelines from optical-sensor data, and I understand how clinical teams use equipment. I would like to learn the imaging side on the job."},{"slug":"artelus","name":"Artelus","city":"Bengaluru","catlabel":"Ophthalmic and retinal screening","role":"applications, R&D or clinical support trainee","picks":[4,5,6],"para":"Artelus works on deep learning screening for diabetic retinopathy and tuberculosis. My closest experience is optical sensing with machine learning: an anemia detection system built around an optical sensor, with a patent application and a journal paper behind it. I have not worked on retinal images yet, though I have completed NPTEL Medical Image Analysis and a digital image processing course."},{"slug":"suki","name":"Suki","city":"Bengaluru","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"I am applying to Suki because of your work on voice AI for clinical documentation. I write Python and I have built small tools for patient data logging and simulated vitals. I would suit clinical applications, product support or data roles where domain knowledge matters."},{"slug":"wysa","name":"Wysa","city":"Bengaluru","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"Wysa works on conversational AI for mental health. I am a biomedical engineer, not a software engineer, so this is a stretch role for me, and I would rather say so. What I can offer is Python, ML on real sensor data, and an understanding of clinical settings from my hospital exposure at Hindusthan Hospital. The projects below are the most relevant."},{"slug":"healthplix","name":"HealthPlix","city":"Bengaluru","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"I am applying to HealthPlix because of your work on AI-powered EMR and clinical decision support. I write Python and I have built small tools for patient data logging and simulated vitals. I would suit clinical applications, product support or data roles where domain knowledge matters."},{"slug":"eka-care","name":"Eka Care","city":"Bengaluru","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"Eka Care works on connected health records with AI insights. I am a biomedical engineer, not a software engineer, so this is a stretch role for me, and I would rather say so. What I can offer is Python, ML on real sensor data, and an understanding of clinical settings from my hospital exposure at Hindusthan Hospital. The projects below are the most relevant."},{"slug":"mfine","name":"mfine","city":"Bengaluru","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"I am applying to mfine because of your work on AI-driven virtual primary care and triage. I write Python and I have built small tools for patient data logging and simulated vitals. I would suit clinical applications, product support or data roles where domain knowledge matters."},{"slug":"ultrahuman","name":"Ultrahuman","city":"Bengaluru","catlabel":"Wearables and remote monitoring","role":"Biomedical Engineer or embedded and data trainee","picks":[5,2,6],"para":"Ultrahuman works on metabolic wearables and AI biomarker prediction. Wearable and remote products need sensors that behave outside the lab, and software that explains what the numbers mean. My closest projects: an embedded system that pairs a sensor with an ML model, a pulse-signal device on an ESP32, and a simulated vitals dashboard with simple alerts."},{"slug":"respyr","name":"Respyr","city":"Bengaluru","catlabel":"Non-invasive and optical diagnostics","role":"Biomedical Engineer or R&D trainee","picks":[4,5,2],"para":"I am applying to Respyr because of your work on breath-biomarker analysis with machine learning. My projects share one idea: measure something without drawing blood or using heavy equipment, then let a model read the signal. The three below are the closest to your area."},{"slug":"arficus","name":"Arficus","city":"Bengaluru","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"Arficus works on predictive AI disease screening and SaMD. I am a biomedical engineer, not a software engineer, so this is a stretch role for me, and I would rather say so. What I can offer is Python, ML on real sensor data, and an understanding of clinical settings from my hospital exposure at Hindusthan Hospital. The projects below are the most relevant."},{"slug":"neuranceai-technologies","name":"NeuranceAI Technologies","city":"Bengaluru","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"I am applying to NeuranceAI Technologies because of your work on clinical AI and neuro-medical intelligence. I write Python and I have built small tools for patient data logging and simulated vitals. I would suit clinical applications, product support or data roles where domain knowledge matters."},{"slug":"splineai","name":"SplineAI","city":"Bengaluru","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"SplineAI works on agentic AI for hospital EHR workflows. I am a biomedical engineer, not a software engineer, so this is a stretch role for me, and I would rather say so. What I can offer is Python, ML on real sensor data, and an understanding of clinical settings from my hospital exposure at Hindusthan Hospital. The projects below are the most relevant."},{"slug":"opdoc","name":"OPDOC","city":"Bengaluru","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"I am applying to OPDOC because of your work on multi-agent AI for outpatient clinic workflows. I write Python and I have built small tools for patient data logging and simulated vitals. I would suit clinical applications, product support or data roles where domain knowledge matters."},{"slug":"cent","name":"Cent","city":"Bengaluru","catlabel":"Medical imaging AI","role":"applications, R&D or clinical support trainee","picks":[4,2,6],"para":"Cent works on AI-accelerated preventive whole-body MRI screening. My own project work is on sensor signals and machine learning rather than image models, so I will say that plainly. What I bring is a biomedical engineering base, Python, ML on real sensor data and hospital exposure from my internship at Hindusthan Hospital. I have completed NPTEL Medical Image Analysis and a digital image processing course, and I want to apply them in real projects."},{"slug":"healthifyme","name":"HealthifyMe","city":"Bengaluru","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"I am applying to HealthifyMe because of your work on AI nutrition and metabolic health coaching. I write Python and I have built small tools for patient data logging and simulated vitals. I would suit clinical applications, product support or data roles where domain knowledge matters."},{"slug":"sugar-fit","name":"Sugar.fit","city":"Bengaluru","catlabel":"Wearables and remote monitoring","role":"Biomedical Engineer or embedded and data trainee","picks":[5,2,6],"para":"Sugar.fit works on precision diabetes management with continuous biomarker AI. Wearable and remote products need sensors that behave outside the lab, and software that explains what the numbers mean. My closest projects: an embedded system that pairs a sensor with an ML model, a pulse-signal device on an ESP32, and a simulated vitals dashboard with simple alerts."},{"slug":"strand-life-sciences","name":"Strand Life Sciences","city":"Bengaluru","catlabel":"Life-sciences data and discovery","role":"data or bioprocess trainee","picks":[1,4,8],"para":"I am applying to Strand Life Sciences because of your work on bioinformatics and AI-driven genomics diagnostics. I bring a biomedical engineering base, a bioprocess final-year project, Python and ML on sensor data. I completed NPTEL Bioinformatics (75%, Elite and Silver) and want to apply it."},{"slug":"oncostem-diagnostics","name":"OncoStem Diagnostics","city":"Bengaluru","catlabel":"Life-sciences data and discovery","role":"data or bioprocess trainee","picks":[1,4,8],"para":"OncoStem Diagnostics works on ML-based prognostic tests for cancer recurrence. I am early in this area and I will say so. My final-year project is a Spirulina-based circular biorefinery (bioink and bioethanol), I have ML experience from an anemia detection project, and I write Python. I also completed NPTEL Bioinformatics (75%, Elite and Silver). I would start as a trainee and learn the data side quickly."},{"slug":"chironx","name":"ChironX","city":"Bengaluru","catlabel":"Medical imaging AI","role":"applications, R&D or clinical support trainee","picks":[4,2,6],"para":"I am applying to ChironX because of your work on AI medical imaging for retinal and chest scans. I have not built an imaging model on my own yet, though I have completed NPTEL Medical Image Analysis and a digital image processing course. I have built ML pipelines from optical-sensor data, and I understand how clinical teams use equipment. I would like to learn the imaging side on the job."},{"slug":"iksha-labs","name":"Iksha Labs","city":"Bengaluru","catlabel":"Wearables and remote monitoring","role":"Biomedical Engineer or embedded and data trainee","picks":[5,2,6],"para":"Iksha Labs works on computer vision and AI for healthcare monitoring. Wearable and remote products need sensors that behave outside the lab, and software that explains what the numbers mean. My closest projects: an embedded system that pairs a sensor with an ML model, a pulse-signal device on an ESP32, and a simulated vitals dashboard with simple alerts."},{"slug":"waferchips-techno-solutions","name":"Waferchips Techno Solutions","city":"Bengaluru","catlabel":"Cardiac and vital-sign monitoring","role":"Biomedical Engineer or R&D trainee","picks":[2,5,6],"para":"I am applying to Waferchips Techno Solutions because of your work on AI-integrated wearable ECG and cardiac monitoring. My hands-on experience is capturing biosignals on ESP32 and Arduino boards, cleaning them in Python and pulling out features for ML. These three projects show that best."},{"slug":"biocipher-labs","name":"BioCipher Labs","city":"Bengaluru","catlabel":"Non-invasive and optical diagnostics","role":"Biomedical Engineer or R&D trainee","picks":[4,5,2],"para":"BioCipher Labs works on AI-driven biomedical diagnostics. Non-invasive diagnosis is what most of my own project work is about. I built an anemia detection system with an optical sensor and machine learning (patent application published, paper in IJCRT), an embedded system for hormonal imbalance detection, and a pulse diagnostic device based on Siddha naadi."},{"slug":"prodancy","name":"Prodancy","city":"Bengaluru","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"I am applying to Prodancy because of your work on AI healthcare workflow automation. I write Python and I have built small tools for patient data logging and simulated vitals. I would suit clinical applications, product support or data roles where domain knowledge matters."},{"slug":"ayati-devices","name":"Ayati Devices","city":"Bengaluru","catlabel":"Non-invasive and optical diagnostics","role":"Biomedical Engineer or R&D trainee","picks":[4,5,2],"para":"Ayati Devices works on smart diagnostic screening tools with analytics. Non-invasive diagnosis is what most of my own project work is about. I built an anemia detection system with an optical sensor and machine learning (patent application published, paper in IJCRT), an embedded system for hormonal imbalance detection, and a pulse diagnostic device based on Siddha naadi."},{"slug":"tata-md","name":"Tata MD","city":"Bengaluru","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"I am applying to Tata MD because of your work on AI-enabled diagnostics and connected care. I write Python and I have built small tools for patient data logging and simulated vitals. I would suit clinical applications, product support or data roles where domain knowledge matters."},{"slug":"medibuddy","name":"MediBuddy","city":"Bengaluru","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"MediBuddy works on AI-assisted triage on a digital healthcare platform. I am a biomedical engineer, not a software engineer, so this is a stretch role for me, and I would rather say so. What I can offer is Python, ML on real sensor data, and an understanding of clinical settings from my hospital exposure at Hindusthan Hospital. The projects below are the most relevant."},{"slug":"practo","name":"Practo","city":"Bengaluru","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"I am applying to Practo because of your work on AI-powered clinical search, triage and practice tools. I write Python and I have built small tools for patient data logging and simulated vitals. I would suit clinical applications, product support or data roles where domain knowledge matters."},{"slug":"bugworks","name":"Bugworks","city":"Bengaluru","catlabel":"Life-sciences data and discovery","role":"data or bioprocess trainee","picks":[1,4,8],"para":"Bugworks works on AI-assisted antimicrobial research and drug discovery. I am early in this area and I will say so. My final-year project is a Spirulina-based circular biorefinery (bioink and bioethanol), I have ML experience from an anemia detection project, and I write Python. I also completed NPTEL Bioinformatics (75%, Elite and Silver). I would start as a trainee and learn the data side quickly."},{"slug":"elucidata","name":"Elucidata","city":"Bengaluru","catlabel":"Life-sciences data and discovery","role":"data or bioprocess trainee","picks":[1,4,8],"para":"I am applying to Elucidata because of your work on ML-powered biomedical data curation for drug discovery. I bring a biomedical engineering base, a bioprocess final-year project, Python and ML on sensor data. I completed NPTEL Bioinformatics (75%, Elite and Silver) and want to apply it."},{"slug":"peptris","name":"Peptris","city":"Bengaluru","catlabel":"Life-sciences data and discovery","role":"data or bioprocess trainee","picks":[1,4,8],"para":"Peptris works on AI-driven peptide and small-molecule drug discovery. I am early in this area and I will say so. My final-year project is a Spirulina-based circular biorefinery (bioink and bioethanol), I have ML experience from an anemia detection project, and I write Python. I also completed NPTEL Bioinformatics (75%, Elite and Silver). I would start as a trainee and learn the data side quickly."},{"slug":"gnani-ai","name":"Gnani.ai","city":"Bengaluru","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"I am applying to Gnani.ai because of your work on Indic voice AI for hospital patient triage. I write Python and I have built small tools for patient data logging and simulated vitals. I would suit clinical applications, product support or data roles where domain knowledge matters."},{"slug":"qure-ai","name":"Qure.ai","city":"Bengaluru","catlabel":"Medical imaging AI","role":"applications, R&D or clinical support trainee","picks":[4,2,6],"para":"Qure.ai works on deep learning for chest X-ray, head CT and TB screening. My own project work is on sensor signals and machine learning rather than image models, so I will say that plainly. What I bring is a biomedical engineering base, Python, ML on real sensor data and hospital exposure from my internship at Hindusthan Hospital. I have completed NPTEL Medical Image Analysis and a digital image processing course, and I want to apply them in real projects."},{"slug":"nference","name":"Nference","city":"Bengaluru","catlabel":"Life-sciences data and discovery","role":"data or bioprocess trainee","picks":[1,4,8],"para":"I am applying to Nference because of your work on biomedical knowledge graphs and clinical AI. I bring a biomedical engineering base, a bioprocess final-year project, Python and ML on sensor data. I completed NPTEL Bioinformatics (75%, Elite and Silver) and want to apply it."},{"slug":"aindra-systems","name":"Aindra Systems","city":"Bengaluru","catlabel":"Pathology, microscopy and point-of-care","role":"applications or R&D trainee","picks":[4,5,1],"para":"Aindra Systems works on AI-powered point-of-care cervical cancer screening. I am a biomedical engineer who builds sensor-based diagnostics, including an optical-sensor anemia detection system with ML. I also learned calibration of medical equipment during training at Aspin Technologies, and my final-year project is a lab-based bioprocess, so I am comfortable around lab workflows."},{"slug":"predible-health","name":"Predible Health","city":"Bengaluru","catlabel":"Medical imaging AI","role":"applications, R&D or clinical support trainee","picks":[4,2,6],"para":"I am applying to Predible Health because of your work on AI radiology software for liver and lung cancer imaging. I have not built an imaging model on my own yet, though I have completed NPTEL Medical Image Analysis and a digital image processing course. I have built ML pipelines from optical-sensor data, and I understand how clinical teams use equipment. I would like to learn the imaging side on the job."},{"slug":"ten3t-healthcare","name":"Ten3T Healthcare","city":"Bengaluru","catlabel":"Wearables and remote monitoring","role":"Biomedical Engineer or embedded and data trainee","picks":[5,2,6],"para":"Ten3T Healthcare works on a medical-grade multi-parameter vitals wearable with AI analytics. Wearable and remote products need sensors that behave outside the lab, and software that explains what the numbers mean. My closest projects: an embedded system that pairs a sensor with an ML model, a pulse-signal device on an ESP32, and a simulated vitals dashboard with simple alerts."},{"slug":"janitri","name":"Janitri","city":"Bengaluru","catlabel":"Cardiac and vital-sign monitoring","role":"Biomedical Engineer or R&D trainee","picks":[2,5,6],"para":"I am applying to Janitri because of your work on AI-assisted fetal and maternal heart-rate monitoring. My hands-on experience is capturing biosignals on ESP32 and Arduino boards, cleaning them in Python and pulling out features for ML. These three projects show that best."},{"slug":"beato","name":"BeatO","city":"Bengaluru","catlabel":"Wearables and remote monitoring","role":"Biomedical Engineer or embedded and data trainee","picks":[5,2,6],"para":"BeatO works on AI-driven predictive glycemic control for diabetes care. Wearable and remote products need sensors that behave outside the lab, and software that explains what the numbers mean. My closest projects: an embedded system that pairs a sensor with an ML model, a pulse-signal device on an ESP32, and a simulated vitals dashboard with simple alerts."},{"slug":"boaient-technology-solutions","name":"Boaient Technology Solutions","city":"Chennai","catlabel":"Wearables and remote monitoring","role":"Biomedical Engineer or embedded and data trainee","picks":[5,2,6],"para":"I am applying to Boaient Technology Solutions because of your work on clinical AI models and elderly fall prediction. I build small sensor devices on ESP32 and Arduino, process the data in Python and try to present it so a non-engineer can read it. The projects below are where I did that."},{"slug":"bioni-healthtec","name":"Bioni Healthtec","city":"Chennai","catlabel":"Non-invasive and optical diagnostics","role":"Biomedical Engineer or R&D trainee","picks":[4,5,2],"para":"Bioni Healthtec works on AI-powered vein-visualization devices. Non-invasive diagnosis is what most of my own project work is about. I built an anemia detection system with an optical sensor and machine learning (patent application published, paper in IJCRT), an embedded system for hormonal imbalance detection, and a pulse diagnostic device based on Siddha naadi."},{"slug":"neos-healthtech","name":"Neos HealthTech","city":"Chennai","catlabel":"Medical imaging AI","role":"applications, R&D or clinical support trainee","picks":[4,2,6],"para":"I am applying to Neos HealthTech because of your work on computer vision for automated radiology reporting. I have not built an imaging model on my own yet, though I have completed NPTEL Medical Image Analysis and a digital image processing course. I have built ML pipelines from optical-sensor data, and I understand how clinical teams use equipment. I would like to learn the imaging side on the job."},{"slug":"prediscan-medtech","name":"Prediscan Medtech","city":"Chennai","catlabel":"Ophthalmic and retinal screening","role":"applications, R&D or clinical support trainee","picks":[4,5,6],"para":"Prediscan Medtech works on retinal-scan AI that detects systemic disease. My closest experience is optical sensing with machine learning: an anemia detection system built around an optical sensor, with a patent application and a journal paper behind it. I have not worked on retinal images yet, though I have completed NPTEL Medical Image Analysis and a digital image processing course."},{"slug":"mediotek-health-systems","name":"MedIoTek Health Systems","city":"Chennai","catlabel":"Wearables and remote monitoring","role":"Biomedical Engineer or embedded and data trainee","picks":[5,2,6],"para":"I am applying to MedIoTek Health Systems because of your work on AI and ML for remote patient monitoring and predictive vitals. I build small sensor devices on ESP32 and Arduino, process the data in Python and try to present it so a non-engineer can read it. The projects below are where I did that."},{"slug":"mednyai","name":"MednyAI","city":"Chennai","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"MednyAI works on bilingual clinical speech-to-text and decision support. I am a biomedical engineer, not a software engineer, so this is a stretch role for me, and I would rather say so. What I can offer is Python, ML on real sensor data, and an understanding of clinical settings from my hospital exposure at Hindusthan Hospital. The projects below are the most relevant."},{"slug":"cittaa-health-services","name":"CITTAA Health Services","city":"Chennai","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"I am applying to CITTAA Health Services because of your work on audio-based AI for mental health screening. I write Python and I have built small tools for patient data logging and simulated vitals. I would suit clinical applications, product support or data roles where domain knowledge matters."},{"slug":"diagno-intelligent-systems","name":"Diagno Intelligent Systems","city":"Chennai","catlabel":"Non-invasive and optical diagnostics","role":"Biomedical Engineer or R&D trainee","picks":[4,5,2],"para":"Diagno Intelligent Systems works on automated AI diagnostic screening tools. Non-invasive diagnosis is what most of my own project work is about. I built an anemia detection system with an optical sensor and machine learning (patent application published, paper in IJCRT), an embedded system for hormonal imbalance detection, and a pulse diagnostic device based on Siddha naadi."},{"slug":"toothlens","name":"ToothLens","city":"Chennai","catlabel":"Medical imaging AI","role":"applications, R&D or clinical support trainee","picks":[4,2,6],"para":"I am applying to ToothLens because of your work on computer vision and deep learning for dental diagnostics. I have not built an imaging model on my own yet, though I have completed NPTEL Medical Image Analysis and a digital image processing course. I have built ML pipelines from optical-sensor data, and I understand how clinical teams use equipment. I would like to learn the imaging side on the job."},{"slug":"zasti","name":"ZASTI","city":"Chennai","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"ZASTI works on predictive and diagnostic deep learning for healthcare. I am a biomedical engineer, not a software engineer, so this is a stretch role for me, and I would rather say so. What I can offer is Python, ML on real sensor data, and an understanding of clinical settings from my hospital exposure at Hindusthan Hospital. The projects below are the most relevant."},{"slug":"deepaarogya-ai","name":"Deepaarogya AI","city":"Chennai","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"I am applying to Deepaarogya AI because of your work on AI disease prediction from lab reports and clinical history. I write Python and I have built small tools for patient data logging and simulated vitals. I would suit clinical applications, product support or data roles where domain knowledge matters."},{"slug":"ezovion","name":"Ezovion","city":"Chennai","catlabel":"Medical imaging AI","role":"applications, R&D or clinical support trainee","picks":[4,2,6],"para":"Ezovion works on AI for fracture and abnormality detection in radiology. My own project work is on sensor signals and machine learning rather than image models, so I will say that plainly. What I bring is a biomedical engineering base, Python, ML on real sensor data and hospital exposure from my internship at Hindusthan Hospital. I have completed NPTEL Medical Image Analysis and a digital image processing course, and I want to apply them in real projects."},{"slug":"algorithm-health","name":"Algorithm Health","city":"Chennai","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"I am applying to Algorithm Health because of your work on AI clinical decision support. I write Python and I have built small tools for patient data logging and simulated vitals. I would suit clinical applications, product support or data roles where domain knowledge matters."},{"slug":"metafocuz-ai-tech","name":"Metafocuz AI Tech","city":"Chennai","catlabel":"Robotics, EMG and rehabilitation","role":"Biomedical Engineer or robotics trainee","picks":[3,7,8],"para":"Metafocuz AI Tech works on sensor-free posture and movement analysis with computer vision. My strongest match is the EMG-controlled prosthetic hand I built (servo-driven grasping, patent application published). I also wrote a forward-kinematics simulator for 2-DOF and 3-DOF arms in Python, and a small tool for logging rehabilitation patient data. I am learning ROS 2 and Gazebo next."},{"slug":"aristoverse-deep-tech","name":"Aristoverse Deep Tech","city":"Chennai","catlabel":"Life-sciences data and discovery","role":"data or bioprocess trainee","picks":[1,4,8],"para":"I am applying to Aristoverse Deep Tech because of your work on AI for precision health and personalised nutraceuticals. I bring a biomedical engineering base, a bioprocess final-year project, Python and ML on sensor data. I completed NPTEL Bioinformatics (75%, Elite and Silver) and want to apply it."},{"slug":"boja-medtech","name":"Boja Medtech","city":"Chennai","catlabel":"Robotics, EMG and rehabilitation","role":"Biomedical Engineer or robotics trainee","picks":[3,7,8],"para":"Boja Medtech works on neurofeedback systems with signal analytics for stroke rehab. My strongest match is the EMG-controlled prosthetic hand I built (servo-driven grasping, patent application published). I also wrote a forward-kinematics simulator for 2-DOF and 3-DOF arms in Python, and a small tool for logging rehabilitation patient data. I am learning ROS 2 and Gazebo next."},{"slug":"neurostellar","name":"Neurostellar","city":"Chennai","catlabel":"Robotics, EMG and rehabilitation","role":"Biomedical Engineer or robotics trainee","picks":[3,7,8],"para":"I am applying to Neurostellar because of your work on a wearable brain-computer interface with ML signal decoding. I have worked with muscle signals, servo-driven mechanisms and arm kinematics, and I model mechanisms in Fusion 360. The projects below show each of those."},{"slug":"subtlebotic","name":"Subtlebotic","city":"Chennai","catlabel":"Robotics, EMG and rehabilitation","role":"Biomedical Engineer or robotics trainee","picks":[3,7,8],"para":"Subtlebotic works on intelligent wearable robotic limb assistance. My strongest match is the EMG-controlled prosthetic hand I built (servo-driven grasping, patent application published). I also wrote a forward-kinematics simulator for 2-DOF and 3-DOF arms in Python, and a small tool for logging rehabilitation patient data. I am learning ROS 2 and Gazebo next."},{"slug":"kriyaneuro","name":"Kriyaneuro","city":"Chennai","catlabel":"Robotics, EMG and rehabilitation","role":"Biomedical Engineer or robotics trainee","picks":[3,7,8],"para":"I am applying to Kriyaneuro because of your work on sensor and algorithm assistance for movement disorders. I have worked with muscle signals, servo-driven mechanisms and arm kinematics, and I model mechanisms in Fusion 360. The projects below show each of those."},{"slug":"lifesigns","name":"Lifesigns","city":"Chennai","catlabel":"Wearables and remote monitoring","role":"Biomedical Engineer or embedded and data trainee","picks":[5,2,6],"para":"Lifesigns works on AI-enabled continuous wireless patient monitoring. Wearable and remote products need sensors that behave outside the lab, and software that explains what the numbers mean. My closest projects: an embedded system that pairs a sensor with an ML model, a pulse-signal device on an ESP32, and a simulated vitals dashboard with simple alerts."},{"slug":"agilisium","name":"Agilisium","city":"Chennai","catlabel":"Life-sciences data and discovery","role":"data or bioprocess trainee","picks":[1,4,8],"para":"I am applying to Agilisium because of your work on AI and generative AI for life sciences data. I bring a biomedical engineering base, a bioprocess final-year project, Python and ML on sensor data. I completed NPTEL Bioinformatics (75%, Elite and Silver) and want to apply it."},{"slug":"techindia","name":"Techindia","city":"Chennai","catlabel":"Cardiac and vital-sign monitoring","role":"Biomedical Engineer or R&D trainee","picks":[2,5,6],"para":"Techindia works on AI and cloud-based remote sleep and cardiac monitoring. Products like this depend on clean signals and alerts people can trust, and that is the part of biomedical engineering I enjoy most. The projects I picked for you: a pulse-signal device on an ESP32 with DWT and FFT features, an embedded sensor system paired with an ML model, and a Python dashboard where I practised threshold alerts on simulated vitals."},{"slug":"gyan-ai","name":"Gyan.AI","city":"Chennai","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"I am applying to Gyan.AI because of your work on healthcare generative AI and clinical language models. I write Python and I have built small tools for patient data logging and simulated vitals. I would suit clinical applications, product support or data roles where domain knowledge matters."},{"slug":"ganit-ai","name":"Ganit.ai","city":"Chennai","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"Ganit.ai works on healthcare AI analytics and LLM solutions. I am a biomedical engineer, not a software engineer, so this is a stretch role for me, and I would rather say so. What I can offer is Python, ML on real sensor data, and an understanding of clinical settings from my hospital exposure at Hindusthan Hospital. The projects below are the most relevant."},{"slug":"take-solutions","name":"TAKE Solutions","city":"Chennai","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"I am applying to TAKE Solutions because of your work on AI-powered diagnostics and personal health intelligence. I write Python and I have built small tools for patient data logging and simulated vitals. I would suit clinical applications, product support or data roles where domain knowledge matters."},{"slug":"perfint-healthcare","name":"Perfint Healthcare","city":"Chennai","catlabel":"Robotics, EMG and rehabilitation","role":"Biomedical Engineer or robotics trainee","picks":[3,7,8],"para":"Perfint Healthcare works on image-guided robotic planning for oncology interventions. My strongest match is the EMG-controlled prosthetic hand I built (servo-driven grasping, patent application published). I also wrote a forward-kinematics simulator for 2-DOF and 3-DOF arms in Python, and a small tool for logging rehabilitation patient data. I am learning ROS 2 and Gazebo next."},{"slug":"canary-biosensors","name":"Canary Biosensors","city":"Chennai","catlabel":"Non-invasive and optical diagnostics","role":"Biomedical Engineer or R&D trainee","picks":[4,5,2],"para":"I am applying to Canary Biosensors because of your work on point-of-care renal diagnostics and wearable monitoring. My projects share one idea: measure something without drawing blood or using heavy equipment, then let a model read the signal. The three below are the closest to your area."},{"slug":"twin-health","name":"Twin Health","city":"Chennai","catlabel":"Wearables and remote monitoring","role":"Biomedical Engineer or embedded and data trainee","picks":[5,2,6],"para":"Twin Health works on whole-body digital twin AI for chronic metabolic disease. Wearable and remote products need sensors that behave outside the lab, and software that explains what the numbers mean. My closest projects: an embedded system that pairs a sensor with an ML model, a pulse-signal device on an ESP32, and a simulated vitals dashboard with simple alerts."},{"slug":"tart-labs","name":"Tart Labs","city":"Coimbatore","catlabel":"Wearables and remote monitoring","role":"Biomedical Engineer or embedded and data trainee","picks":[5,2,6],"para":"I am applying to Tart Labs because of your work on AI diagnostics, IoMT monitoring and medical scribing. I build small sensor devices on ESP32 and Arduino, process the data in Python and try to present it so a non-engineer can read it. The projects below are where I did that."},{"slug":"zautoai","name":"ZautoAI","city":"Coimbatore","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"ZautoAI works on AI workflow automation for hospital operations. I am a biomedical engineer, not a software engineer, so this is a stretch role for me, and I would rather say so. What I can offer is Python, ML on real sensor data, and an understanding of clinical settings from my hospital exposure at Hindusthan Hospital. The projects below are the most relevant."},{"slug":"prognos-labs","name":"Prognos Labs","city":"Coimbatore","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"I am applying to Prognos Labs because of your work on custom healthcare AI and clinical data models. I write Python and I have built small tools for patient data logging and simulated vitals. I would suit clinical applications, product support or data roles where domain knowledge matters."},{"slug":"icliniq","name":"iCliniq","city":"Coimbatore","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"iCliniq works on AI-integrated virtual healthcare and teleconsultation. I am a biomedical engineer, not a software engineer, so this is a stretch role for me, and I would rather say so. What I can offer is Python, ML on real sensor data, and an understanding of clinical settings from my hospital exposure at Hindusthan Hospital. The projects below are the most relevant."},{"slug":"healtether","name":"Healtether","city":"Coimbatore","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"I am applying to Healtether because of your work on AI-assisted clinic management for doctors. I write Python and I have built small tools for patient data logging and simulated vitals. I would suit clinical applications, product support or data roles where domain knowledge matters."},{"slug":"aosta-software","name":"Aosta Software","city":"Coimbatore","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"Aosta Software works on predictive analytics inside HIMS and LIMS software. I am a biomedical engineer, not a software engineer, so this is a stretch role for me, and I would rather say so. What I can offer is Python, ML on real sensor data, and an understanding of clinical settings from my hospital exposure at Hindusthan Hospital. The projects below are the most relevant."},{"slug":"ekincare","name":"eKincare","city":"Hyderabad","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"I am applying to eKincare because of your work on predictive health analytics and NLP for medical records. I write Python and I have built small tools for patient data logging and simulated vitals. I would suit clinical applications, product support or data roles where domain knowledge matters."},{"slug":"aispry","name":"AiSpry","city":"Hyderabad","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"AiSpry works on applied AI for healthcare diagnostics and life sciences. I am a biomedical engineer, not a software engineer, so this is a stretch role for me, and I would rather say so. What I can offer is Python, ML on real sensor data, and an understanding of clinical settings from my hospital exposure at Hindusthan Hospital. The projects below are the most relevant."},{"slug":"smartqr-technologies","name":"SmartQR Technologies","city":"Hyderabad","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"I am applying to SmartQR Technologies because of your work on AI-powered mobile preventive and primary care triage. I write Python and I have built small tools for patient data logging and simulated vitals. I would suit clinical applications, product support or data roles where domain knowledge matters."},{"slug":"statwig","name":"StaTwig","city":"Hyderabad","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"StaTwig works on AI-driven supply-chain intelligence for vaccines and biologics. I am a biomedical engineer, not a software engineer, so this is a stretch role for me, and I would rather say so. What I can offer is Python, ML on real sensor data, and an understanding of clinical settings from my hospital exposure at Hindusthan Hospital. The projects below are the most relevant."},{"slug":"setv","name":"SETV","city":"Hyderabad","catlabel":"Non-invasive and optical diagnostics","role":"Biomedical Engineer or R&D trainee","picks":[4,5,2],"para":"I am applying to SETV because of your work on deep-tech AI for biomedical diagnostics. My projects share one idea: measure something without drawing blood or using heavy equipment, then let a model read the signal. The three below are the closest to your area."},{"slug":"innovxcare","name":"InnovXcare","city":"Hyderabad","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"InnovXcare works on AI-driven connected care and patient analytics. I am a biomedical engineer, not a software engineer, so this is a stretch role for me, and I would rather say so. What I can offer is Python, ML on real sensor data, and an understanding of clinical settings from my hospital exposure at Hindusthan Hospital. The projects below are the most relevant."},{"slug":"remedo","name":"Remedo","city":"Hyderabad","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"I am applying to Remedo because of your work on AI-powered chronic care engagement and clinical tracking. I write Python and I have built small tools for patient data logging and simulated vitals. I would suit clinical applications, product support or data roles where domain knowledge matters."},{"slug":"callhealth","name":"CallHealth","city":"Hyderabad","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"CallHealth works on AI-assisted virtual care and diagnostic triage. I am a biomedical engineer, not a software engineer, so this is a stretch role for me, and I would rather say so. What I can offer is Python, ML on real sensor data, and an understanding of clinical settings from my hospital exposure at Hindusthan Hospital. The projects below are the most relevant."},{"slug":"medgenome","name":"MedGenome","city":"Hyderabad","catlabel":"Life-sciences data and discovery","role":"data or bioprocess trainee","picks":[1,4,8],"para":"I am applying to MedGenome because of your work on AI-driven genomics and precision oncology diagnostics. I bring a biomedical engineering base, a bioprocess final-year project, Python and ML on sensor data. I completed NPTEL Bioinformatics (75%, Elite and Silver) and want to apply it."},{"slug":"mykare-ai","name":"Mykare.ai","city":"Kochi","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"Mykare.ai works on AI-enabled surgical care and hospital patient workflows. I am a biomedical engineer, not a software engineer, so this is a stretch role for me, and I would rather say so. What I can offer is Python, ML on real sensor data, and an understanding of clinical settings from my hospital exposure at Hindusthan Hospital. The projects below are the most relevant."},{"slug":"sascan-meditech","name":"Sascan Meditech","city":"Thiruvananthapuram","catlabel":"Non-invasive and optical diagnostics","role":"Biomedical Engineer or R&D trainee","picks":[4,5,2],"para":"I am applying to Sascan Meditech because of your work on multispectral optical imaging with ML for early oral cancer screening. My projects share one idea: measure something without drawing blood or using heavy equipment, then let a model read the signal. The three below are the closest to your area."},{"slug":"genrobotics","name":"Genrobotics","city":"Thiruvananthapuram","catlabel":"Robotics, EMG and rehabilitation","role":"Biomedical Engineer or robotics trainee","picks":[3,7,8],"para":"Genrobotics works on AI-assisted robotic gait training and neuro-rehabilitation. My strongest match is the EMG-controlled prosthetic hand I built (servo-driven grasping, patent application published). I also wrote a forward-kinematics simulator for 2-DOF and 3-DOF arms in Python, and a small tool for logging rehabilitation patient data. I am learning ROS 2 and Gazebo next."},{"slug":"bagmo","name":"Bagmo","city":"Kochi","catlabel":"Cardiac and vital-sign monitoring","role":"Biomedical Engineer or R&D trainee","picks":[2,5,6],"para":"I am applying to Bagmo because of your work on IoT and predictive monitoring for blood-bag cold chains and cardiac care. My hands-on experience is capturing biosignals on ESP32 and Arduino boards, cleaning them in Python and pulling out features for ML. These three projects show that best."},{"slug":"caare","name":"Caare","city":"Visakhapatnam","catlabel":"Non-invasive and optical diagnostics","role":"Biomedical Engineer or R&D trainee","picks":[4,5,2],"para":"Caare works on smartphone camera vital-sign estimation and intraoral screening AI. Non-invasive diagnosis is what most of my own project work is about. I built an anemia detection system with an optical sensor and machine learning (patent application published, paper in IJCRT), an embedded system for hormonal imbalance detection, and a pulse diagnostic device based on Siddha naadi."},{"slug":"ezerx","name":"EzeRx","city":"Bhubaneswar / Hyderabad","catlabel":"Non-invasive and optical diagnostics","role":"Biomedical Engineer or R&D trainee","picks":[4,5,2],"para":"EzeRx works on non-invasive spectroscopy with ML for anemia and liver screening. I built a non-invasive anemia detection system using an optical sensor and machine learning, filed a patent application for it and published it as a paper in IJCRT. That is the same problem your anemia screening work addresses, so the anemia project is first below."},{"slug":"augnito","name":"Augnito","city":"Mumbai","catlabel":"Clinical AI and health software","role":"clinical applications, product support or data trainee","picks":[8,6,2],"para":"Augnito works on voice AI and clinical speech recognition for physicians. I am a biomedical engineer, not a software engineer, so this is a stretch role for me, and I would rather say so. What I can offer is Python, ML on real sensor data, and an understanding of clinical settings from my hospital exposure at Hindusthan Hospital. The projects below are the most relevant."}];
+
+  var PROJECTS = [
+    { id: 1, kind: "Final-year project", status: "Team of four",
+      title: "Spirulina Circular Biorefinery",
+      body: "A closed-loop biorefinery that turns Spirulina into a phycocyanin-based bioink (alginate, PVA and chitosan) and into bioethanol, using ultrasonication, dilute acid hydrolysis and enzymatic polishing. A dual-stream design keeps wastewater-grown biomass away from the biomedical outputs to address biosafety and ISO 10993 concerns. Targeted at IEEE INDICON 2026, with a combined process and product patent strategy.",
+      tags: ["Bioprocess", "Bioink", "Bioethanol", "Biosafety"], links: [] },
+    { id: 2, kind: "Project", status: "Validated with a Siddha doctor",
+      title: "AI-Enabled Naadi Pariksha System (NaadiSense)",
+      body: "A pulse diagnostic device based on Siddha naadi. An ESP32 captures the pulse signal, DWT and FFT extract features and an ML model classifies them. The system was checked with a Siddha doctor.",
+      tags: ["ESP32", "DWT", "FFT", "ML classification"], links: [] },
+    { id: 3, kind: "Project", status: "Patent application published",
+      title: "EMG-Controlled Prosthetic Hand",
+      body: "A prosthetic hand that reads neuromuscular (EMG) signals and performs grasping and movement through servo motors. Patent application 202441087532 was filed in November 2024 and published.",
+      tags: ["EMG", "Servo motors", "Embedded C", "Prototype"], links: [] },
+    { id: 4, kind: "Project", status: "Patent application and paper",
+      title: "Non-Invasive Anemia Detection with an Optical Sensor and ML",
+      body: "Anemia detection without drawing blood, using an optical sensor and machine learning. Filed as a patent application in March 2025 and published as a journal paper in IJCRT.",
+      tags: ["Optical sensing", "Machine learning", "Python"], links: [] },
+    { id: 5, kind: "Project", status: "Patent application and paper",
+      title: "AI-Enabled Embedded System for Hormonal Imbalance",
+      body: "A non-invasive hormonal imbalance detection system built on an embedded board with a machine learning model. Filed as a patent application in July 2025 and published as a journal paper in IJRAR.",
+      tags: ["Embedded system", "Machine learning", "Biomedical monitoring"], links: [] },
+    { id: 6, kind: "GitHub, learning project", status: "Not for clinical use",
+      title: "Smart Vitals Dashboard",
+      body: "A Python dashboard that shows simulated patient vital signs and demonstrates simple alerts. I built it to learn how threshold alerts behave. It uses simulated data only.",
+      tags: ["Python", "Simulated vitals", "Alerts"],
+      links: [{ t: "View on GitHub", h: "https://github.com/Subha1501/smart-vitals-dashboard" }] },
+    { id: 7, kind: "GitHub, learning project", status: "Python",
+      title: "Robotics Projects: Arm Kinematics Simulator",
+      body: "A forward-kinematics simulator for 2-DOF and 3-DOF robotic arms. It calculates the end-effector position from joint angles and plots the arm. Built while learning Python for healthcare robotics.",
+      tags: ["Python", "NumPy", "Matplotlib", "Kinematics"],
+      links: [{ t: "View on GitHub", h: "https://github.com/Subha1501/robotics-projects" }] },
+    { id: 8, kind: "GitHub, learning project", status: "Python",
+      title: "Patient Data Logger",
+      body: "A rehabilitation patient data tracking program that stores records in files. Built while learning Python file handling.",
+      tags: ["Python", "File storage", "Rehabilitation"],
+      links: [{ t: "View on GitHub", h: "https://github.com/Subha1501/patient-data-logger" }, { t: "See it in 3D", h: "#lab", tab: "log" }] },
+    { id: 9, kind: "Currently learning", status: "In progress",
+      title: "ROS 2, Gazebo and medical robotics",
+      body: "I am learning ROS 2, Gazebo and Linux. The next projects I plan to build are an EMG-controlled rehabilitation arm simulation and a robotic ultrasound probe-positioning simulation. Neither is finished yet.",
+      tags: ["ROS 2", "Gazebo", "Linux"], links: [] }
+  ];
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------- tailored band + project order ---------- */
+  function currentCompany() {
+    var slug = decodeURIComponent((location.hash || "").slice(1)).toLowerCase();
+    for (var i = 0; i < COMPANIES.length; i++) if (COMPANIES[i].slug === slug) return COMPANIES[i];
+    return null;
+  }
+  function renderProjects(co) {
+    var picks = co ? co.picks : [];
+    var order = [];
+    picks.forEach(function (id) { order.push(id); });
+    PROJECTS.forEach(function (p) { if (order.indexOf(p.id) < 0) order.push(p.id); });
+    var html = order.map(function (id) {
+      var p = PROJECTS.filter(function (x) { return x.id === id; })[0];
+      var isPick = picks.indexOf(id) >= 0;
+      var badge = isPick ? '<span class="badge pick">Picked for ' + esc(co.name) + "</span>" : "";
+      var links = p.links.length ? '<div class="links">' + p.links.map(function (l) { return l.tab ? '<a href="#lab" data-tab="' + l.tab + '">' + esc(l.t) + "</a>" : '<a href="' + l.h + '" target="_blank" rel="noopener">' + esc(l.t) + "</a>"; }).join("") + "</div>" : "";
+      return '<article class="row" id="proj-' + p.id + '"><div class="side"><span class="kind">' + esc(p.kind) + "</span>" + badge +
+        '<span class="badge status">' + esc(p.status) + "</span></div><div class=\"body\"><h3>" + esc(p.title) + "</h3><p>" + esc(p.body) +
+        '</p><div class="tags">' + p.tags.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>" + links + "</div></article>";
+    }).join("");
+    $("rows").innerHTML = html;
+    $("projects-lede").textContent = co ? "The projects closest to " + co.name + " come first. My final-year project and learning projects are labelled."
+      : "My final-year project comes first. Learning projects are labelled as such.";
+  }
+  function renderFor(co) {
+    var el = $("for");
+    if (!co) { el.hidden = true; return; }
+    el.hidden = false;
+    $("for-eyebrow").textContent = "Made for " + co.name + " · " + co.city;
+    $("for-h").textContent = "Why I fit " + co.name;
+    $("for-para").textContent = co.para;
+    $("for-meta").innerHTML = "<span><b>Area:</b> " + esc(co.catlabel) + "</span><span><b>Where I would start:</b> " + esc(co.role) + "</span><span><b>Location:</b> Coimbatore, willing to relocate</span>";
+    var by = {}; PROJECTS.forEach(function (p) { by[p.id] = p; });
+    $("for-picked").innerHTML = "<span>Closest projects:</span>" + co.picks.map(function (id) { return '<a href="#proj-' + id + '" data-jump="' + id + '">' + esc(by[id].title) + "</a>"; }).join("");
+  }
+  function apply() { var co = currentCompany(); renderFor(co); renderProjects(co); }
+  window.addEventListener("hashchange", apply);
+  document.addEventListener("click", function (e) {
+    var tb = e.target.closest && e.target.closest("[data-tab]");
+    if (tb) { e.preventDefault(); if (window.__setLab) window.__setLab(tb.getAttribute("data-tab")); $("lab").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    var a = e.target.closest && e.target.closest("[data-jump]");
+    if (a) { e.preventDefault(); var t = $("proj-" + a.getAttribute("data-jump")); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  });
+  apply();
+
+  /* ---------- copy buttons ---------- */
+  document.querySelectorAll("[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var txt = b.getAttribute("data-copy"), done = function () { $("copied").textContent = "Copied " + txt; setTimeout(function () { $("copied").textContent = ""; }, 2200); };
+      var fallback = function () { var r = document.createRange(); r.selectNodeContents(b.querySelector(".val")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); $("copied").textContent = "Selected, press copy"; };
+      try { navigator.clipboard.writeText(txt).then(done, fallback); } catch (e) { fallback(); }
+    });
+  });
+
+  /* ---------- 3D bench ---------- */
+  var canvas = $("lab-canvas");
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function showFallback(msg) {
+    var st = canvas.parentNode; st.innerHTML = '<div class="fallback">' + esc(msg) + "</div>";
+  }
+  if (typeof THREE === "undefined") { showFallback("The 3D view could not load. The projects below still show everything."); }
+  else {
+    var renderer;
+    try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true }); }
+    catch (err) { renderer = null; showFallback("Your browser did not start the 3D view. The projects below still show everything."); }
+    if (renderer) initLab(renderer);
+  }
+
+  function initLab(renderer) {
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    var tokens = {};
+    function readTokens() {
+      var cs = getComputedStyle(document.documentElement);
+      ["--scene-bg", "--scene-floor", "--scene-arm", "--scene-joint", "--scene-tip", "--accent", "--muted", "--line", "--surface"].forEach(function (k) { tokens[k] = cs.getPropertyValue(k).trim(); });
+    }
+    readTokens();
+    var themed = []; // {mat, token}
+    function mat(token, opts) {
+      var m = new THREE.MeshStandardMaterial(Object.assign({ color: tokens[token], roughness: 0.55, metalness: 0.15 }, opts || {}));
+      themed.push({ m: m, t: token }); return m;
+    }
+    function applyTheme() {
+      readTokens();
+      themed.forEach(function (x) { x.m.color.set(tokens[x.t]); });
+      armScene.background.set(tokens["--scene-bg"]); handScene.background.set(tokens["--scene-bg"]); logScene.background.set(tokens["--scene-bg"]);
+      dirty = true; drawEmg();
+    }
+
+    var armScene = new THREE.Scene(), handScene = new THREE.Scene();
+    var logScene = new THREE.Scene();
+    armScene.background = new THREE.Color(tokens["--scene-bg"]);
+    handScene.background = new THREE.Color(tokens["--scene-bg"]);
+    logScene.background = new THREE.Color(tokens["--scene-bg"]);
+    [armScene, handScene, logScene].forEach(function (s) {
+      s.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 0.85));
+      var d = new THREE.DirectionalLight(0xffffff, 0.8); d.position.set(5, 9, 6); s.add(d);
+    });
+
+    /* arm: lengths in cm, scene unit = 1 cm * 0.1 */
+    var S = 0.1, L1 = 16, L2 = 13, H0 = 6;
+    var floor = new THREE.Mesh(new THREE.CircleGeometry(2.6, 48), mat("--scene-floor", { roughness: 1, metalness: 0 }));
+    floor.rotation.x = -Math.PI / 2; armScene.add(floor);
+    var base = new THREE.Group(); armScene.add(base);
+    var pedestal = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.65, H0 * S, 32), mat("--scene-joint"));
+    pedestal.position.y = H0 * S / 2; armScene.add(pedestal);
+    base.position.y = H0 * S;
+    var shoulder = new THREE.Group(); base.add(shoulder);
+    shoulder.add(new THREE.Mesh(new THREE.SphereGeometry(0.34, 24, 16), mat("--scene-joint")));
+    var link1 = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.26, L1 * S, 24), mat("--scene-arm"));
+    link1.position.y = L1 * S / 2; shoulder.add(link1);
+    var elbow = new THREE.Group(); elbow.position.y = L1 * S; shoulder.add(elbow);
+    elbow.add(new THREE.Mesh(new THREE.SphereGeometry(0.28, 24, 16), mat("--scene-joint")));
+    var link2 = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.2, L2 * S, 24), mat("--scene-arm"));
+    link2.position.y = L2 * S / 2; elbow.add(link2);
+    var tip = new THREE.Mesh(new THREE.SphereGeometry(0.19, 20, 14), mat("--scene-tip"));
+    tip.position.y = L2 * S; elbow.add(tip);
+
+    var armState = { yaw: 30, sh: 40, el: 60 };
+    function armFK(a) {
+      var r = (a.yaw * Math.PI) / 180, a1 = (a.sh * Math.PI) / 180, a2 = a1 + (a.el * Math.PI) / 180;
+      var reach = L1 * Math.sin(a1) + L2 * Math.sin(a2);
+      return { x: reach * Math.cos(r), y: H0 + L1 * Math.cos(a1) + L2 * Math.cos(a2), z: -reach * Math.sin(r), reach: reach };
+    }
+    function setArm() {
+      base.rotation.y = (armState.yaw * Math.PI) / 180;
+      shoulder.rotation.z = -(armState.sh * Math.PI) / 180;
+      elbow.rotation.z = -(armState.el * Math.PI) / 180;
+      var p = armFK(armState);
+      $("o-yaw").textContent = armState.yaw + "°"; $("o-sh").textContent = armState.sh + "°"; $("o-el").textContent = armState.el + "°";
+      $("r-x").textContent = p.x.toFixed(1); $("r-y").textContent = p.y.toFixed(1); $("r-z").textContent = p.z.toFixed(1); $("r-r").textContent = p.reach.toFixed(1);
+      dirty = true;
+    }
+    function armInput(key, el) {
+      var prev = armState[key]; armState[key] = +el.value;
+      if (armFK(armState).y < 1) { armState[key] = prev; el.value = prev; $("r-note").textContent = "That pose would push the tip into the table, so the joint stopped."; }
+      else $("r-note").textContent = "Link lengths 16 cm and 13 cm, base height 6 cm. Values in cm.";
+      setArm();
+    }
+    $("s-yaw").addEventListener("input", function (e) { armInput("yaw", e.target); });
+    $("s-sh").addEventListener("input", function (e) { armInput("sh", e.target); });
+    $("s-el").addEventListener("input", function (e) { armInput("el", e.target); });
+    document.querySelectorAll("[data-pose]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var v = b.getAttribute("data-pose").split(",").map(Number);
+        armState.yaw = v[0]; armState.sh = v[1]; armState.el = v[2];
+        $("s-yaw").value = v[0]; $("s-sh").value = v[1]; $("s-el").value = v[2];
+        $("r-note").textContent = "Link lengths 16 cm and 13 cm, base height 6 cm. Values in cm.";
+        setArm();
+      });
+    });
+
+    /* hand */
+    var handRoot = new THREE.Group(); handScene.add(handRoot);
+    var palm = new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.9, 0.5), mat("--scene-arm"));
+    handRoot.add(palm);
+    var wrist = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.58, 0.9, 24), mat("--scene-joint"));
+    wrist.position.y = -1.35; handRoot.add(wrist);
+    var fingers = [];
+    function makeFinger(x, len, w, baseRot) {
+      var g0 = new THREE.Group(); g0.position.set(x, 0.95, 0); handRoot.add(g0);
+      var joints = [], parent = g0, segs = [len * 0.42, len * 0.32, len * 0.26];
+      segs.forEach(function (sl, i) {
+        var j = new THREE.Group(); if (i > 0) j.position.y = segs[i - 1];
+        parent.add(j);
+        var m = new THREE.Mesh(new THREE.BoxGeometry(w, sl, w * 0.95), mat(i === 2 ? "--scene-tip" : "--scene-arm"));
+        m.position.y = sl / 2; j.add(m);
+        var kn = new THREE.Mesh(new THREE.SphereGeometry(w * 0.55, 14, 10), mat("--scene-joint")); j.add(kn);
+        joints.push(j); parent = j;
+      });
+      fingers.push({ g0: g0, joints: joints, max: [1.35, 1.5, 1.0] });
+    }
+    makeFinger(-0.62, 1.5, 0.3); makeFinger(-0.2, 1.75, 0.32); makeFinger(0.22, 1.65, 0.32); makeFinger(0.62, 1.35, 0.28);
+    var thumbRoot = new THREE.Group(); thumbRoot.position.set(-0.95, -0.45, 0.05); thumbRoot.rotation.z = 0.95; handRoot.add(thumbRoot);
+    var thumbJ = [], tp = thumbRoot;
+    [0.7, 0.55].forEach(function (sl, i) {
+      var j = new THREE.Group(); if (i > 0) j.position.y = 0.7; tp.add(j);
+      var m = new THREE.Mesh(new THREE.BoxGeometry(0.34, sl, 0.34), mat(i === 1 ? "--scene-tip" : "--scene-arm")); m.position.y = sl / 2; j.add(m);
+      thumbJ.push(j); tp = j;
+    });
+    handRoot.position.y = 0.2;
+    var grip = 0.2, emgTarget = 0.2;
+    function setHand() {
+      fingers.forEach(function (f) { f.joints.forEach(function (j, i) { j.rotation.x = grip * f.max[i]; }); });
+      thumbRoot.rotation.y = -grip * 0.9;
+      thumbJ[0].rotation.x = grip * 0.7; thumbJ[1].rotation.x = grip * 0.9;
+      $("r-grip").textContent = Math.round(grip * 100) + "%";
+    }
+    $("s-emg").addEventListener("input", function (e) { emgTarget = e.target.value / 100; $("o-emg").textContent = e.target.value + "%"; });
+    $("o-emg").textContent = "20%";
+
+    /* simulated EMG trace */
+    var N = 300, buf = new Array(N).fill(0), ectx = $("emg-trace").getContext("2d");
+    function gauss() { return (Math.random() + Math.random() + Math.random() - 1.5) / 0.75; }
+    function pushEmg() {
+      var amp = 0.04 + 0.96 * emgTarget, burst = 0.75 + 0.25 * Math.sin(performance.now() / 700);
+      for (var k = 0; k < 2; k++) { buf.push(gauss() * amp * burst); buf.shift(); }
+    }
+    function drawEmg() {
+      var c = $("emg-trace"), w = c.width, h = c.height;
+      ectx.clearRect(0, 0, w, h);
+      ectx.strokeStyle = tokens["--line"]; ectx.lineWidth = 2; ectx.beginPath(); ectx.moveTo(0, h / 2); ectx.lineTo(w, h / 2); ectx.stroke();
+      ectx.strokeStyle = tokens["--accent"]; ectx.lineWidth = 2.5; ectx.beginPath();
+      for (var i = 0; i < N; i++) { var x = (i / (N - 1)) * w, y = h / 2 - buf[i] * (h * 0.45); if (i) ectx.lineTo(x, y); else ectx.moveTo(x, y); }
+      ectx.stroke();
+      var s = 0; for (var q = 0; q < N; q++) s += buf[q] * buf[q];
+      $("r-rms").textContent = Math.sqrt(s / N).toFixed(2);
+    }
+
+
+    /* data logger: each record is a slab stacked on a file tray */
+    var tray = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.2, 2.2), mat("--scene-joint")); tray.position.y = -0.1; logScene.add(tray);
+    var tray2 = new THREE.Mesh(new THREE.BoxGeometry(3.9, 0.12, 2.5), mat("--scene-floor", { roughness: 1, metalness: 0 })); tray2.position.y = -0.26; logScene.add(tray2);
+    var MAXS = 14, slabs = [], logTotal = 0, matOld = mat("--scene-arm"), matNew = mat("--scene-tip"), slabGeo = new THREE.BoxGeometry(1, 0.17, 1.6);
+    function layoutLog() { slabs.forEach(function (s, i) { s.ty = 0.09 + i * 0.22; }); }
+    function logReadout() {
+      $("r-n").textContent = logTotal;
+      if (!slabs.length) { $("r-last").textContent = "none"; $("r-avg").textContent = "none"; return; }
+      var sum = 0; slabs.forEach(function (s) { sum += s.val; });
+      $("r-last").textContent = slabs[slabs.length - 1].val; $("r-avg").textContent = (sum / slabs.length).toFixed(0);
+    }
+    function addRecord(instant) {
+      var val = Math.round(40 + Math.random() * 80);
+      if (slabs.length >= MAXS) { var old = slabs.shift(); logScene.remove(old.mesh); }
+      if (slabs.length) slabs[slabs.length - 1].mesh.material = matOld;
+      var m = new THREE.Mesh(slabGeo, matNew); m.scale.x = 0.8 + (val / 120) * 2.2;
+      slabs.push({ mesh: m, val: val, ty: 0 }); layoutLog();
+      var s = slabs[slabs.length - 1]; m.position.y = instant ? s.ty : s.ty + 2.6; logScene.add(m);
+      logTotal++; logReadout(); dirty = true;
+    }
+    function stepLog() {
+      var moved = false;
+      slabs.forEach(function (s) { var dy = s.ty - s.mesh.position.y; if (Math.abs(dy) > 0.002) { s.mesh.position.y += dy * 0.18; moved = true; } });
+      return moved;
+    }
+    $("b-add").addEventListener("click", function () { addRecord(false); });
+    $("b-clear").addEventListener("click", function () { slabs.forEach(function (s) { logScene.remove(s.mesh); }); slabs = []; logTotal = 0; logReadout(); dirty = true; });
+
+    /* camera + orbit (horizontal drag) */
+    var camera = new THREE.PerspectiveCamera(40, 4 / 3, 0.1, 100);
+    var view = { az: 0.7, el: 0.35, dist: 7.2, target: new THREE.Vector3(0.4, 1.8, 0) };
+    var mode = "arm", dirty = true, auto = !reduce, visible = true;
+    function placeCamera() {
+      var t = mode === "arm" ? new THREE.Vector3(0.2, 1.9, 0) : mode === "hand" ? new THREE.Vector3(0, 0.6, 0) : new THREE.Vector3(0, 1.4, 0);
+      var d = mode === "arm" ? 7.6 : mode === "hand" ? 6.4 : 7.4;
+      camera.position.set(t.x + d * Math.sin(view.az) * Math.cos(view.el), t.y + d * Math.sin(view.el), t.z + d * Math.cos(view.az) * Math.cos(view.el));
+      camera.lookAt(t);
+    }
+    var drag = null;
+    canvas.addEventListener("pointerdown", function (e) { drag = { x: e.clientX }; auto = false; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener("pointermove", function (e) { if (!drag) return; view.az -= (e.clientX - drag.x) * 0.012; drag.x = e.clientX; dirty = true; });
+    canvas.addEventListener("pointerup", function () { drag = null; });
+    canvas.addEventListener("pointercancel", function () { drag = null; });
+    canvas.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") { view.az -= 0.1; dirty = true; auto = false; } if (e.key === "ArrowRight") { view.az += 0.1; dirty = true; auto = false; } });
+
+    function resize() {
+      var r = canvas.getBoundingClientRect(), w = Math.max(200, Math.round(r.width)), h = Math.max(200, Math.round(r.height));
+      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); dirty = true;
+    }
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas); else window.addEventListener("resize", resize);
+    if (window.IntersectionObserver) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(canvas);
+
+    function setMode(m) {
+      mode = m; dirty = true;
+      ["arm", "hand", "log"].forEach(function (k) { $("tab-" + k).setAttribute("aria-selected", k === m); $("pane-" + k).hidden = k !== m; });
+    }
+    ["arm", "hand", "log"].forEach(function (k) { $("tab-" + k).addEventListener("click", function () { setMode(k); }); });
+    window.__setLab = setMode;
+
+    new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    if (window.matchMedia) { var mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", applyTheme); }
+
+    setArm(); setHand(); for (var q0 = 0; q0 < 6; q0++) addRecord(true); resize();
+    var last = 0;
+    function frame(t) {
+      requestAnimationFrame(frame);
+      if (!visible) return;
+      if (auto) { view.az += 0.004; dirty = true; }
+      if (mode === "hand") {
+        var g = grip + (emgTarget - grip) * 0.12;
+        if (Math.abs(g - grip) > 0.0005) { grip = g; setHand(); dirty = true; }
+        pushEmg(); drawEmg(); dirty = true;
+      }
+      if (mode === "log" && stepLog()) dirty = true;
+      if (dirty) { placeCamera(); renderer.render(mode === "arm" ? armScene : mode === "hand" ? handScene : logScene, camera); dirty = false; }
+    }
+    requestAnimationFrame(frame);
+  }
+})();
+</script>
+
+</body></html>
